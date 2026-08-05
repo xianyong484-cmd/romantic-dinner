@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Dinner Invitation ❤️</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:linear-gradient(180deg,#ffe6ef,#fffafc);display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden}
+.card{background:#fff;padding:30px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.15);width:360px;text-align:center}
+.page{display:none}.show{display:block}
+button{background:#e91e63;color:#fff;border:none;padding:12px 24px;border-radius:30px;font-size:16px;cursor:pointer}
+.heart{font-size:34px;cursor:pointer;color:#ccc;margin:4px}
+.on{color:#e91e63}
+.floating{position:fixed;color:#ff8ab5;opacity:.35;animation:float 12s linear infinite}
+@keyframes float{from{transform:translateY(110vh)}to{transform:translateY(-20vh)}}
+</style>
+</head>
+<body>
+<div id="p1" class="card page show">
+<h1>❤️ Dinner Date ❤️</h1>
+<p><em>A little surprise awaits...</em></p>
+<h3>📅 Thursday, 6 August 2026</h3>
+<h3>🕕 6:00 PM</h3>
+<p>📍 Pick-up at your event workplace</p>
+<button onclick="show('p2')">Confirm Our Dinner ❤️</button>
+</div>
+
+<div id="p2" class="card page">
+<h1>❤️ It's a Date ❤️</h1>
+<p>Thank you for saying yes.</p>
+<p>I can't wait to spend the evening with you.</p>
+<button onclick="show('p3')">Continue ❤️</button>
+</div>
+
+<div id="p3" class="card page">
+<h2>How excited are you for our dinner?</h2>
+<div id="rating"></div>
+<p id="ratingText">Tap the hearts ❤️</p>
+<button id="nextBtn" style="display:none" onclick="show('p4')">Submit ❤️</button>
+</div>
+
+<div id="p4" class="card page">
+<h1>💖 Thank You 💖</h1>
+<p>I promise to make this a memorable evening.</p>
+<h3>📅 Thursday, 6 August 2026</h3>
+<h3>🕕 6:00 PM</h3>
+<h3>📍 I'll pick you up at your event workplace.</h3>
+<p>See you soon ❤️</p>
+</div>
+
+<script>
+for(let i=0;i<25;i++){let h=document.createElement('div');h.className='floating';h.innerHTML='❤';h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*20)+'px';h.style.animationDuration=(8+Math.random()*6)+'s';h.style.animationDelay=Math.random()*5+'s';document.body.appendChild(h);}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');}
+const r=document.getElementById('rating');
+for(let i=1;i<=5;i++){let s=document.createElement('span');s.className='heart';s.innerHTML='❤';s.onclick=()=>{document.querySelectorAll('.heart').forEach((e,j)=>e.classList.toggle('on',j<i));ratingText.innerHTML='You gave '+i+' out of 5 hearts ❤️';nextBtn.style.display='inline-block';};r.appendChild(s);}
+</script>
+</body></html>
